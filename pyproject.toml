@@ -1,0 +1,47 @@
+[project]
+name = "browser-automation"
+version = "0.1.0"
+description = "Autonomous Browser AI Agent — perceives, reasons, acts, and learns"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # --- LLM & AI ---
+    "openai>=1.82.0",              # Azure OpenAI GPT-4.1-mini
+    # --- Browser Automation ---
+    "playwright>=1.52.0",          # Browser control + CDP
+    "websockets>=15.0",            # Raw CDP websocket for self-healing
+    # --- API Layer ---
+    "fastapi>=0.115.0",            # REST API
+    "uvicorn[standard]>=0.34.0",   # ASGI server
+    # --- Data & Config ---
+    "pydantic>=2.11.0",            # Data validation
+    "pydantic-settings>=2.8.0",    # Settings from .env
+    "python-dotenv>=1.1.0",        # .env file loading
+    # --- Image Processing ---
+    "pillow>=11.0.0",              # Screenshot manipulation
+    # --- Utilities ---
+    "httpx>=0.28.0",               # Async HTTP client
+    "rich>=14.0.0",                # Beautiful terminal output
+    "structlog>=25.0.0",           # Structured logging
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=1.0.0",
+    "ruff>=0.11.0",
+]
+
+[project.scripts]
+agent = "src.main:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
